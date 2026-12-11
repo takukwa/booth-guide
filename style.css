@@ -928,3 +928,35 @@ textarea:focus {
     max-height: 200px;
   }
 }
+
+
+.mobile-view-modes {
+  display: none;
+  gap: 4px;
+}
+
+@media (max-width: 860px) {
+  .mobile-view-modes {
+    display: flex;
+  }
+
+  .workspace.mview-map {
+    grid-template-rows: 1fr 0px;
+  }
+
+  .workspace.mview-map .detail-panel {
+    display: none;
+  }
+
+  .workspace.mview-detail {
+    grid-template-rows: 0px 1fr;
+  }
+
+  .workspace.mview-detail .map-section {
+    display: none;
+  }
+
+  .workspace.mview-map .map-canvas {
+    max-width: 100%;
+  }
+}

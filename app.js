@@ -418,6 +418,21 @@ function selectBooth(boothId) {
     document.getElementById("panel-viewer").classList.remove("hidden");
     openViewerPanel(entry);
   }
+
+  const ws = document.querySelector(".workspace");
+  if (window.innerWidth <= 860 && ws && ws.classList.contains("mview-map")) {
+    setMobileViewMode("split");
+  }
+}
+
+function setMobileViewMode(mode) {
+  const ws = document.querySelector(".workspace");
+  if (!ws) return;
+  ws.classList.remove("mview-split", "mview-map", "mview-detail");
+  ws.classList.add(`mview-${mode}`);
+  document.querySelectorAll("#mobile-view-modes button").forEach((b) => {
+    b.classList.toggle("active", b.dataset.mview === mode);
+  });
 }
 
 function openViewerPanel(entry) {
@@ -885,6 +900,12 @@ function bindGlobalEvents() {
     if (!selectedBoothId) return;
     const entry = findBoothById(selectedBoothId);
     clearBoothPriority(entry);
+  });
+
+  document.querySelectorAll("#mobile-view-modes button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setMobileViewMode(btn.dataset.mview);
+    });
   });
 }
 
