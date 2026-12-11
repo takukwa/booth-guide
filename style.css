@@ -989,6 +989,12 @@ textarea:focus {
   gap: 8px;
 }
 
+.pickup-site-row {
+  grid-column: 1 / -1;
+  background: #f4fbf7;
+  border-color: #9bd6b5;
+}
+
 .pickup-id-row {
   background: #ffffff;
   border: 1px solid #cce7d7;

@@ -62,6 +62,10 @@
           <button type="button" id="btn-toggle-pickup-edit" class="btn btn-sm">수정</button>
         </div>
         <div id="pickup-id-view" class="pickup-id-view">
+          <div class="pickup-id-row pickup-site-row">
+            <span class="pickup-id-key">선입금 사이트</span>
+            <strong id="pickup-site-display" class="pickup-id-val">부스 미선택</strong>
+          </div>
           <div class="pickup-id-row">
             <span class="pickup-id-key">이름</span>
             <strong id="pickup-name-display" class="pickup-id-val">미입력</strong>
@@ -95,15 +99,14 @@
           <button id="btn-close-panel" class="btn-icon" aria-label="닫기">✕</button>
         </div>
 
-        <div class="priority-box">
+        <div id="view-priority-box" class="priority-box hidden">
           <div class="priority-left">
-            <span class="meta-label">우선 순위 (1순위부터 빨간색 깜빡임)</span>
-            <div class="priority-controls">
-              <input type="number" id="view-priority-input" min="1" max="99" placeholder="순위 (예: 1)" class="priority-input" />
-              <button type="button" id="btn-clear-priority" class="btn btn-sm btn-danger">클리어</button>
-            </div>
+            <span class="meta-label">우선 순위 부스 (체크 완료 시 자동 해제)</span>
           </div>
-          <span id="view-priority-badge" class="priority-badge hidden"></span>
+          <div class="priority-controls">
+            <span id="view-priority-badge" class="priority-badge"></span>
+            <button type="button" id="btn-clear-priority" class="btn btn-sm btn-danger">클리어</button>
+          </div>
         </div>
 
         <div id="view-deleted-notice" class="alert-deleted hidden">
@@ -156,6 +159,11 @@
                 <button type="button" id="btn-edit-clear-priority" class="btn btn-sm btn-danger">클리어</button>
               </div>
             </div>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-site">선입금 구매 사이트 (상단 본인확인 칸에 부스별로 표시)</label>
+            <input type="text" id="edit-site" placeholder="예: 윗치폼, 폼림, 포스타입, 현장구매 등" />
           </div>
 
           <div class="form-group">

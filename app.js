@@ -35,6 +35,17 @@ function renderPickupInfo() {
   document.getElementById("pickup-phone-display").textContent = phone || "미입력";
   document.getElementById("pickup-name-input").value = name;
   document.getElementById("pickup-phone-input").value = phone;
+
+  const siteDisplay = document.getElementById("pickup-site-display");
+  if (siteDisplay) {
+    if (!selectedBoothId) {
+      siteDisplay.textContent = "부스 미선택";
+    } else {
+      const entry = findBoothById(selectedBoothId);
+      const site = entry && entry.site ? entry.site.trim() : "";
+      siteDisplay.textContent = site || "미입력";
+    }
+  }
 }
 
 function ensureMdBooth(data) {
@@ -123,18 +134,6 @@ function setBoothPriority(entry, rankVal) {
     entry.ref.priority = cleanRank;
   }
   savePriorityState();
-  const editPrioVal = document.getElementById("edit-priority").value.trim();
-  if (editPrioVal && Number(editPrioVal) >= 1) {
-    const cleanPrio = Math.floor(Number(editPrioVal));
-    priorityState[entry.id] = cleanPrio;
-    entry.ref.priority = cleanPrio;
-  } else {
-    delete priorityState[entry.id];
-    if (entry.ref && Object.prototype.hasOwnProperty.call(entry.ref, "priority")) {
-      delete entry.ref.priority;
-    }
-  }
-  savePriorityState();
   saveLocalData();
   renderMap();
   if (selectedBoothId === entry.id) {
@@ -186,6 +185,7 @@ function getAllBoothEntries() {
             type: "full",
             name: slot.name,
             deleted: !!slot.deleted,
+            site: slot.site || "",
             note: slot.note || "",
             link: slot.link || "",
             image: slot.image || "",
@@ -205,6 +205,7 @@ function getAllBoothEntries() {
               type: "half",
               name: slot[`sub${sub}`],
               deleted: !!slot[`deleted${sub}`],
+              site: slot[`site${sub}`] || "",
               note: slot[`note${sub}`] || "",
               link: slot[`link${sub}`] || "",
               image: slot[`image${sub}`] || "",
@@ -228,6 +229,7 @@ function getAllBoothEntries() {
     type: "facility",
     name: md.name || "MD 수령",
     deleted: !!md.deleted,
+    site: md.site || "",
     note: md.note || "",
     link: md.link || "",
     image: md.image || "",
@@ -439,6 +441,7 @@ function getBoothStatusClass(entry) {
 
 function selectBooth(boothId) {
   selectedBoothId = boothId;
+  renderPickupInfo();
   renderMap();
 
   const entry = findBoothById(boothId);
@@ -486,15 +489,14 @@ function openViewerPanel(entry) {
   delNotice.classList.toggle("hidden", !entry.deleted);
 
   const prio = getBoothPriority(entry);
-  const prioInput = document.getElementById("view-priority-input");
+  const prioBox = document.getElementById("view-priority-box");
   const prioBadge = document.getElementById("view-priority-badge");
-  prioInput.value = prio || "";
   if (prio) {
     prioBadge.textContent = `${prio}순위 🔴`;
-    prioBadge.classList.remove("hidden");
+    prioBox.classList.remove("hidden");
   } else {
     prioBadge.textContent = "";
-    prioBadge.classList.add("hidden");
+    prioBox.classList.add("hidden");
   }
 
   const noteWrap = document.getElementById("view-note-wrap");
@@ -579,6 +581,7 @@ function openViewerPanel(entry) {
 function openEditorPanel(entry) {
   document.getElementById("edit-booth-code").textContent = entry.id;
   document.getElementById("edit-name").value = entry.name;
+  document.getElementById("edit-site").value = entry.site || "";
   document.getElementById("edit-note").value = entry.note;
   document.getElementById("edit-link").value = entry.link;
   document.getElementById("edit-image").value = Array.isArray(entry.image) ? entry.image.join("\n") : (entry.image || "");
@@ -618,9 +621,11 @@ function saveCurrentBoothEdit(e) {
   if (!entry) return;
 
   const newName = document.getElementById("edit-name").value.trim();
+  const newSite = document.getElementById("edit-site").value.trim();
   const newNote = document.getElementById("edit-note").value.trim();
   const newLink = document.getElementById("edit-link").value.trim();
   const newImage = document.getElementById("edit-image").value.trim();
+  const newPriorityRaw = document.getElementById("edit-priority").value.trim();
 
   const newItems = [];
   document.querySelectorAll("#edit-items-container .edit-item-row").forEach((row) => {
@@ -634,6 +639,7 @@ function saveCurrentBoothEdit(e) {
 
   if (entry.type === "full" || entry.type === "facility") {
     entry.ref.name = newName;
+    entry.ref.site = newSite;
     entry.ref.note = newNote;
     entry.ref.link = newLink;
     entry.ref.image = newImage;
@@ -641,14 +647,15 @@ function saveCurrentBoothEdit(e) {
   } else {
     const s = entry.subKey;
     entry.ref[`sub${s}`] = newName;
+    entry.ref[`site${s}`] = newSite;
     entry.ref[`note${s}`] = newNote;
     entry.ref[`link${s}`] = newLink;
     entry.ref[`image${s}`] = newImage;
     entry.ref[`items${s}`] = newItems;
   }
 
-  saveLocalData();
-  renderMap();
+  setBoothPriority(entry, newPriorityRaw);
+  renderPickupInfo();
   updateProgressBadge();
   alert(`[${entry.id}] 정보가 저장되었습니다.`);
 }
@@ -879,12 +886,14 @@ function bindGlobalEvents() {
 
   document.getElementById("btn-close-panel").addEventListener("click", () => {
     selectedBoothId = null;
+    renderPickupInfo();
     document.getElementById("panel-viewer").classList.add("hidden");
     document.getElementById("panel-empty").classList.remove("hidden");
     renderMap();
   });
   document.getElementById("btn-close-editor").addEventListener("click", () => {
     selectedBoothId = null;
+    renderPickupInfo();
     document.getElementById("panel-editor").classList.add("hidden");
     document.getElementById("panel-empty").classList.remove("hidden");
     renderMap();
@@ -915,20 +924,7 @@ function bindGlobalEvents() {
     }
   });
 
-  const viewPrioInput = document.getElementById("view-priority-input");
-  viewPrioInput.addEventListener("change", (e) => {
-    if (!selectedBoothId) return;
-    const entry = findBoothById(selectedBoothId);
-    setBoothPriority(entry, e.target.value);
-  });
-  viewPrioInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      if (!selectedBoothId) return;
-      const entry = findBoothById(selectedBoothId);
-      setBoothPriority(entry, viewPrioInput.value);
-    }
-  });
+
   document.getElementById("btn-clear-priority").addEventListener("click", () => {
     if (!selectedBoothId) return;
     const entry = findBoothById(selectedBoothId);
