@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>주술회전 통합 배포전 - 대리구매 지도</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">
+      <h1>부스 대리구매 지도</h1>
+      <span id="progress-badge" class="badge">구매 0 / 0</span>
+    </div>
+    <div class="top-actions">
+      <button id="btn-filter-wish" class="btn btn-outline" title="구매할 물품이 있는 부스만 강조">찜만 보기</button>
+      <button id="btn-list-view" class="btn btn-outline">전체 목록</button>
+      <button id="btn-admin-toggle" class="btn btn-accent">관리자 편집</button>
+    </div>
+  </header>
+
+  <div id="admin-banner" class="admin-banner hidden">
+    <div class="admin-info">
+      <strong>관리자 편집 모드</strong> · 부스를 클릭해 정보/물품 수정 또는 새 부스 추가
+    </div>
+    <div class="admin-actions">
+      <button id="btn-add-booth" class="btn btn-sm btn-primary">+ 새 부스 추가</button>
+      <button id="btn-export-data" class="btn btn-sm btn-success">data.js 내보내기</button>
+      <button id="btn-reset-local" class="btn btn-sm btn-danger">임시저장 초기화</button>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <section class="map-section">
+      <div class="map-toolbar">
+        <div class="legend">
+          <span class="legend-item"><i class="dot target"></i>구매 예정</span>
+          <span class="legend-item"><i class="dot done"></i>구매 완료</span>
+          <span class="legend-item"><i class="dot deleted"></i>제외됨</span>
+        </div>
+        <div class="zoom-controls">
+          <button type="button" id="btn-zoom-out" class="btn btn-sm">-</button>
+          <button type="button" id="btn-zoom-reset" class="btn btn-sm">100%</button>
+          <button type="button" id="btn-zoom-in" class="btn btn-sm">+</button>
+        </div>
+      </div>
+
+      <div id="map-viewport" class="map-viewport">
+        <div id="map-canvas" class="map-canvas"></div>
+      </div>
+    </section>
+
+    <aside id="detail-panel" class="detail-panel">
+      <div id="panel-empty" class="panel-empty">
+        <p class="empty-title">지도에서 부스를 선택해 주세요</p>
+        <p class="empty-desc">부스를 클릭하면 구매할 물품, 수량, 가격, 주의사항을 확인하고 체크할 수 있습니다.</p>
+      </div>
+
+      <div id="panel-viewer" class="panel-content hidden">
+        <div class="panel-header">
+          <div>
+            <span id="view-booth-code" class="code-tag">주-1</span>
+            <span id="view-booth-type" class="type-tag">일반 부스</span>
+            <h2 id="view-booth-name" class="booth-title">부스명</h2>
+          </div>
+          <button id="btn-close-panel" class="btn-icon" aria-label="닫기">✕</button>
+        </div>
+
+        <div id="view-deleted-notice" class="alert-deleted hidden">
+          이 부스는 현재 목록에서 제외(삭제) 처리된 상태입니다.
+        </div>
+
+        <div id="view-meta-box" class="meta-box">
+          <div id="view-note-wrap" class="meta-row hidden">
+            <span class="meta-label">주의사항</span>
+            <p id="view-note" class="meta-text"></p>
+          </div>
+          <div id="view-link-wrap" class="meta-row hidden">
+            <span class="meta-label">참고 링크</span>
+            <a id="view-link" href="#" target="_blank" rel="noopener noreferrer" class="meta-link">인포 / 선입금 링크 열기 ↗</a>
+          </div>
+          <div id="view-image-wrap" class="meta-row hidden">
+            <span class="meta-label">참고 이미지</span>
+            <img id="view-image" src="" alt="부스 참고 이미지" class="ref-image" />
+          </div>
+        </div>
+
+        <div class="items-section">
+          <div class="items-header">
+            <h3>구매할 물품 목록</h3>
+            <span id="view-booth-total" class="total-price">합계 0원</span>
+          </div>
+          <ul id="view-items-list" class="items-list"></ul>
+        </div>
+      </div>
+
+      <div id="panel-editor" class="panel-content hidden">
+        <div class="panel-header">
+          <div>
+            <span id="edit-booth-code" class="code-tag">주-1</span>
+            <h2 class="booth-title">부스 정보 편집</h2>
+          </div>
+          <button id="btn-close-editor" class="btn-icon" aria-label="닫기">✕</button>
+        </div>
+
+        <form id="editor-form" class="editor-form">
+          <div class="form-group">
+            <label for="edit-name">부스명</label>
+            <input type="text" id="edit-name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-note">구매 시 주의사항 (선입금 여부, 수령 시간 등)</label>
+            <textarea id="edit-note" rows="2" placeholder="예: 선입금 완료, 11시 이전 수령 필수"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="edit-link">참고 링크 (트위터/윗치폼 등)</label>
+              <input type="url" id="edit-link" placeholder="https://..." />
+            </div>
+            <div class="form-group">
+              <label for="edit-image">참고 이미지 경로/URL</label>
+              <input type="text" id="edit-image" placeholder="images/sample.jpg 또는 URL" />
+            </div>
+          </div>
+
+          <div class="items-editor-box">
+            <div class="items-header">
+              <h3>구매 물품 편집</h3>
+              <button type="button" id="btn-add-item" class="btn btn-sm btn-primary">+ 물품 추가</button>
+            </div>
+            <div id="edit-items-container" class="edit-items-container"></div>
+          </div>
+
+          <div class="editor-footer">
+            <button type="submit" class="btn btn-primary">현재 부스 저장</button>
+            <button type="button" id="btn-toggle-delete" class="btn btn-danger">부스 제외(삭제)</button>
+          </div>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <div id="modal-list" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>전체 대리구매 체크리스트</h2>
+        <button id="btn-close-modal-list" class="btn-icon">✕</button>
+      </div>
+      <div id="all-items-summary" class="modal-summary"></div>
+      <div id="all-items-container" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="modal-add-booth" class="modal hidden">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2>새 부스 추가 / 빈 칸 배치</h2>
+        <button id="btn-close-modal-add" class="btn-icon">✕</button>
+      </div>
+      <form id="add-booth-form" class="editor-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="add-col">열 선택</label>
+            <select id="add-col">
+              <option value="주">주</option>
+              <option value="술">술</option>
+              <option value="고">고</option>
+              <option value="전">전</option>
+              <option value="출">출</option>
+              <option value="석">석</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="add-row">행 번호 (1~12)</label>
+            <input type="number" id="add-row" min="1" max="12" value="12" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="add-type">부스 크기</label>
+          <select id="add-type">
+            <option value="full">일반 부스 (1칸 전체)</option>
+            <option value="half">반칸 부스 (0.5칸 A / B 분할)</option>
+          </select>
+        </div>
+        <div id="add-full-fields" class="form-group">
+          <label for="add-name-full">부스명</label>
+          <input type="text" id="add-name-full" placeholder="부스명 입력" />
+        </div>
+        <div id="add-half-fields" class="form-row hidden">
+          <div class="form-group">
+            <label for="add-name-a">A 부스명</label>
+            <input type="text" id="add-name-a" placeholder="A칸 부스명" />
+          </div>
+          <div class="form-group">
+            <label for="add-name-b">B 부스명</label>
+            <input type="text" id="add-name-b" placeholder="B칸 부스명" />
+          </div>
+        </div>
+        <p class="form-hint">* 이미 부스가 있는 칸을 선택하면 해당 칸의 구성이 새 설정으로 교체됩니다.</p>
+        <div class="editor-footer">
+          <button type="submit" class="btn btn-primary">지도에 추가</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
