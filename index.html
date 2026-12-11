@@ -104,9 +104,15 @@
         </div>
 
         <form id="editor-form" class="editor-form">
-          <div class="form-group">
-            <label for="edit-name">부스명</label>
-            <input type="text" id="edit-name" required />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="edit-name">부스명</label>
+              <input type="text" id="edit-name" required />
+            </div>
+            <div class="form-group">
+              <label for="edit-priority">우선순위 (비우면 일반)</label>
+              <input type="number" id="edit-priority" min="1" max="99" placeholder="예: 1, 2" />
+            </div>
           </div>
 
           <div class="form-group">

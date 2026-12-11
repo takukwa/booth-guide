@@ -711,3 +711,39 @@ textarea:focus {
   border: 1px solid var(--border-color);
   cursor: zoom-in;
 }
+
+
+@keyframes priorityBlink {
+  0%, 100% {
+    stroke: #ef4444;
+    stroke-width: 4.5;
+    fill: #fee2e2;
+  }
+  50% {
+    stroke: #b91c1c;
+    stroke-width: 2.5;
+    fill: #fecaca;
+  }
+}
+
+.booth-group.priority-blink .booth-box {
+  animation: priorityBlink 0.9s ease-in-out infinite;
+}
+
+.booth-group.priority-blink.selected .booth-box {
+  stroke: #ef4444 !important;
+  fill: #fecaca !important;
+}
+
+.priority-badge-rect {
+  fill: #ef4444;
+}
+
+.priority-badge-text {
+  font-family: "Pretendard", "Noto Sans KR", sans-serif;
+  font-weight: 900;
+  font-size: 10.5px;
+  fill: #ffffff;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
