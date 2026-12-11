@@ -264,7 +264,6 @@ function renderMap() {
     <g id="facilities-layer">
       <rect x="158" y="1635" width="274" height="48" rx="6" class="facility-box" />
       <text x="295" y="1659" class="facility-text">출입구</text>
-      <text x="935" y="1622" class="notice-text">${escapeHtml(mapData.notice)}</text>
       <g class="booth-group ${mdCls}" data-booth-id="MD">
         <rect x="798" y="1635" width="133" height="48" rx="6" class="booth-box" />
         <rect x="798" y="1635" width="5" height="48" fill="#22b567" />

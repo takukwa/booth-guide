@@ -1,6 +1,7 @@
 window.INITIAL_MAP_DATA = {
   "title": "부스 배치도 안내",
   "subtitle": "주술회전 통합 배포전",
+  "notice": "",
   "columns": [
     {
       "id": "주",
