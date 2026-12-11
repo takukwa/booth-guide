@@ -517,8 +517,7 @@ function handleAddBooth(e) {
 }
 
 function exportDataJsFile() {
-  const fileText = "window.INITIAL_MAP_DATA = " + JSON.stringify(mapData, null, 2) + ";
-";
+  const fileText = "window.INITIAL_MAP_DATA = " + JSON.stringify(mapData, null, 2) + ";\n";
   const blob = new Blob([fileText], { type: "application/javascript;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
