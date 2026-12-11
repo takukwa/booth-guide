@@ -713,37 +713,218 @@ textarea:focus {
 }
 
 
-@keyframes priorityBlink {
+@keyframes urgentRedBlink {
   0%, 100% {
-    stroke: #ef4444;
-    stroke-width: 4.5;
     fill: #fee2e2;
+    stroke: #ef4444;
+    stroke-width: 4;
   }
   50% {
+    fill: #fca5a5;
     stroke: #b91c1c;
-    stroke-width: 2.5;
-    fill: #fecaca;
+    stroke-width: 5.5;
   }
 }
 
-.booth-group.priority-blink .booth-box {
-  animation: priorityBlink 0.9s ease-in-out infinite;
+.booth-group.is-priority .booth-box {
+  animation: urgentRedBlink 1s infinite ease-in-out;
 }
 
-.booth-group.priority-blink.selected .booth-box {
-  stroke: #ef4444 !important;
-  fill: #fecaca !important;
+.booth-group.is-priority.selected .booth-box {
+  animation: urgentRedBlink 0.8s infinite ease-in-out;
+  stroke: #b91c1c !important;
 }
 
-.priority-badge-rect {
-  fill: #ef4444;
+.priority-box {
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
 }
 
-.priority-badge-text {
-  font-family: "Pretendard", "Noto Sans KR", sans-serif;
-  font-weight: 900;
-  font-size: 10.5px;
-  fill: #ffffff;
-  text-anchor: middle;
-  dominant-baseline: central;
+.priority-left {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.priority-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.priority-controls input {
+  width: 90px;
+  min-width: 0;
+}
+
+.priority-badge {
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+
+/* iPhone Pro & Mobile Readability Enhancements */
+.top-bar {
+  padding-top: calc(10px + env(safe-area-inset-top));
+  padding-left: calc(14px + env(safe-area-inset-left));
+  padding-right: calc(14px + env(safe-area-inset-right));
+}
+
+.detail-panel {
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  -webkit-overflow-scrolling: touch;
+}
+
+.map-viewport {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 860px) {
+  .top-bar {
+    padding: calc(8px + env(safe-area-inset-top)) 12px 8px 12px;
+    gap: 6px;
+  }
+
+  .brand h1 {
+    font-size: 15px;
+  }
+
+  .badge {
+    font-size: 11px;
+    padding: 2px 7px;
+  }
+
+  .top-actions .btn {
+    padding: 6px 9px;
+    font-size: 12px;
+    min-height: 34px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(270px, 46vh) minmax(300px, 54vh);
+    min-height: calc(100dvh - 54px);
+  }
+
+  .map-section {
+    border-right: none;
+    border-bottom: 2px solid #8cc4a4;
+    min-height: 0;
+  }
+
+  .map-toolbar {
+    padding: 6px 12px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .legend {
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .zoom-controls .btn-sm {
+    padding: 4px 8px;
+    font-size: 12px;
+    min-height: 28px;
+  }
+
+  .map-viewport {
+    padding: 10px;
+    align-items: flex-start;
+  }
+
+  .map-canvas {
+    max-width: 420px;
+  }
+
+  .detail-panel {
+    max-height: none;
+    padding: 14px 14px calc(24px + env(safe-area-inset-bottom)) 14px;
+    border-top: none;
+  }
+
+  .panel-header {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+
+  .booth-title {
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+  .priority-box {
+    padding: 8px 10px;
+    margin-bottom: 10px;
+  }
+
+  .priority-controls input {
+    width: 82px;
+    font-size: 15px;
+    min-height: 36px;
+  }
+
+  .priority-controls .btn-sm {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .item-card {
+    padding: 12px;
+    min-height: 52px;
+  }
+
+  .item-checkbox {
+    width: 22px;
+    height: 22px;
+  }
+
+  .item-name {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .item-sub {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  /* Prevent iOS auto-zoom on input focus (16px font-size) */
+  input[type="text"],
+  input[type="number"],
+  input[type="url"],
+  select,
+  textarea {
+    font-size: 16px;
+    padding: 9px 10px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .edit-item-bottom {
+    grid-template-columns: 1fr 1.3fr auto;
+  }
+
+  .ref-image {
+    max-height: 200px;
+  }
 }

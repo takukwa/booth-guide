@@ -1,5 +1,7 @@
 const STORAGE_DATA_KEY = "jjk_booth_map_data_v1";
 const STORAGE_CHECK_KEY = "jjk_booth_checked_items_v1";
+const STORAGE_PRIORITY_KEY = "jjk_booth_priority_v1";
+let priorityState = {};
 
 let mapData = null;
 let checkedState = {};
@@ -28,6 +30,10 @@ function initApp() {
     const savedChecks = localStorage.getItem(STORAGE_CHECK_KEY);
     if (savedChecks) {
       checkedState = JSON.parse(savedChecks);
+    }
+    const savedPriority = localStorage.getItem(STORAGE_PRIORITY_KEY);
+    if (savedPriority) {
+      priorityState = JSON.parse(savedPriority);
     }
 
     const savedData = localStorage.getItem(STORAGE_DATA_KEY);
@@ -58,6 +64,71 @@ function saveCheckedState() {
   localStorage.setItem(STORAGE_CHECK_KEY, JSON.stringify(checkedState));
 }
 
+function savePriorityState() {
+  localStorage.setItem(STORAGE_PRIORITY_KEY, JSON.stringify(priorityState));
+}
+
+function getBoothPriority(entry) {
+  if (!entry) return null;
+  if (Object.prototype.hasOwnProperty.call(priorityState, entry.id)) {
+    const v = priorityState[entry.id];
+    return v ? Number(v) : null;
+  }
+  if (entry.ref && entry.ref.priority) {
+    return Number(entry.ref.priority);
+  }
+  return null;
+}
+
+function setBoothPriority(entry, rankVal) {
+  if (!entry) return;
+  const trimmed = String(rankVal ?? "").trim();
+  const num = Number(trimmed);
+  if (!trimmed || !Number.isFinite(num) || num < 1) {
+    clearBoothPriority(entry);
+    return;
+  }
+  const cleanRank = Math.floor(num);
+  priorityState[entry.id] = cleanRank;
+  if (entry.ref) {
+    entry.ref.priority = cleanRank;
+  }
+  savePriorityState();
+  const editPrioVal = document.getElementById("edit-priority").value.trim();
+  if (editPrioVal && Number(editPrioVal) >= 1) {
+    const cleanPrio = Math.floor(Number(editPrioVal));
+    priorityState[entry.id] = cleanPrio;
+    entry.ref.priority = cleanPrio;
+  } else {
+    delete priorityState[entry.id];
+    if (entry.ref && Object.prototype.hasOwnProperty.call(entry.ref, "priority")) {
+      delete entry.ref.priority;
+    }
+  }
+  savePriorityState();
+  saveLocalData();
+  renderMap();
+  if (selectedBoothId === entry.id) {
+    if (isAdminMode) openEditorPanel(findBoothById(entry.id));
+    else openViewerPanel(findBoothById(entry.id));
+  }
+}
+
+function clearBoothPriority(entry) {
+  if (!entry) return;
+  delete priorityState[entry.id];
+  if (entry.ref && Object.prototype.hasOwnProperty.call(entry.ref, "priority")) {
+    delete entry.ref.priority;
+  }
+  savePriorityState();
+  saveLocalData();
+  renderMap();
+  if (selectedBoothId === entry.id) {
+    if (isAdminMode) openEditorPanel(findBoothById(entry.id));
+    else openViewerPanel(findBoothById(entry.id));
+  }
+}
+
 function getAllBoothEntries() {
   const entries = [];
   if (!mapData) return entries;
@@ -78,7 +149,6 @@ function getAllBoothEntries() {
             type: "full",
             name: slot.name,
             deleted: !!slot.deleted,
-            priority: slot.priority ? Number(slot.priority) : null,
             note: slot.note || "",
             link: slot.link || "",
             image: slot.image || "",
@@ -98,7 +168,6 @@ function getAllBoothEntries() {
               type: "half",
               name: slot[`sub${sub}`],
               deleted: !!slot[`deleted${sub}`],
-              priority: slot[`priority${sub}`] ? Number(slot[`priority${sub}`]) : null,
               note: slot[`note${sub}`] || "",
               link: slot[`link${sub}`] || "",
               image: slot[`image${sub}`] || "",
@@ -122,7 +191,6 @@ function getAllBoothEntries() {
     type: "facility",
     name: md.name || "MD 수령",
     deleted: !!md.deleted,
-    priority: md.priority ? Number(md.priority) : null,
     note: md.note || "",
     link: md.link || "",
     image: md.image || "",
@@ -225,9 +293,10 @@ function renderMap() {
           svg.push(`<rect x="${x0}" y="${y0}" width="5" height="${cellH}" fill="${colColor}" />`);
           svg.push(`<text x="${x0 + 10}" y="${y0 + 15}" class="booth-id-badge">${boothCode}</text>`);
           svg.push(renderFullBoothName(cx + 2, y0 + cellH / 2 + 4, name));
-          if (entry && isBoothPriorityActive(entry)) {
-            svg.push(`<rect x="${x0 + colW - 26}" y="${y0 + 5}" width="21" height="16" rx="4" class="priority-badge-rect" />`);
-            svg.push(`<text x="${x0 + colW - 15.5}" y="${y0 + 13}" class="priority-badge-text">${Number(entry.priority)}순위</text>`);
+          const prioFull = getBoothPriority(entry);
+          if (prioFull) {
+            svg.push(`<rect x="${x0 + colW - 34}" y="${y0 + 5}" width="28" height="16" rx="4" fill="#dc2626" />`);
+            svg.push(`<text x="${x0 + colW - 20}" y="${y0 + 13.5}" text-anchor="middle" dominant-baseline="central" font-family="Pretendard, Noto Sans KR, sans-serif" font-weight="800" font-size="10" fill="#ffffff">${prioFull}순위</text>`);
           } else if (entry && entry.items.length > 0) {
             svg.push(`<circle cx="${x0 + colW - 12}" cy="${y0 + 13}" r="5" fill="#eab308" />`);
           }
@@ -251,9 +320,10 @@ function renderMap() {
             svg.push(`<text x="${cx}" y="${sy0 + headerH / 2}" class="half-header-text">${subKey}</text>`);
             svg.push(`<rect x="${x0}" y="${sy0}" width="5" height="${halfH}" fill="${colColor}" />`);
             svg.push(`<text x="${cx + 2}" y="${sy0 + headerH + bodyH / 2}" class="${txtCls}">${escapeHtml(name)}</text>`);
-            if (entry && isBoothPriorityActive(entry)) {
-              svg.push(`<rect x="${x0 + colW - 23}" y="${sy0 + 1.5}" width="19" height="11.5" rx="3" class="priority-badge-rect" />`);
-              svg.push(`<text x="${x0 + colW - 13.5}" y="${sy0 + 7.3}" class="priority-badge-text">${Number(entry.priority)}</text>`);
+            const prioHalf = getBoothPriority(entry);
+            if (prioHalf) {
+              svg.push(`<rect x="${x0 + colW - 26}" y="${sy0 + 1.5}" width="23" height="11" rx="3" fill="#dc2626" />`);
+              svg.push(`<text x="${x0 + colW - 14.5}" y="${sy0 + 7.2}" text-anchor="middle" dominant-baseline="central" font-family="Pretendard, Noto Sans KR, sans-serif" font-weight="800" font-size="8.5" fill="#ffffff">${prioHalf}위</text>`);
             } else if (entry && entry.items.length > 0) {
               svg.push(`<circle cx="${x0 + colW - 10}" cy="${sy0 + 7}" r="3.5" fill="#eab308" />`);
             }
@@ -277,9 +347,7 @@ function renderMap() {
         <rect x="798" y="1635" width="133" height="48" rx="6" class="booth-box" />
         <rect x="798" y="1635" width="5" height="48" fill="#22b567" />
         <text x="866" y="1659" class="facility-text">${escapeHtml(mdName)}</text>
-        ${mdEntry && isBoothPriorityActive(mdEntry)
-          ? `<rect x="896" y="1640" width="28" height="15" rx="4" class="priority-badge-rect" /><text x="910" y="1647.5" class="priority-badge-text">${Number(mdEntry.priority)}순위</text>`
-          : (mdEntry && mdEntry.items.length > 0 ? '<circle cx="919" cy="1646" r="4.5" fill="#eab308" />' : '')}
+        ${mdEntry && mdEntry.items.length > 0 ? '<circle cx="919" cy="1646" r="4.5" fill="#eab308" />' : ''}
       </g>
       <rect x="939" y="1635" width="133" height="48" rx="6" class="facility-box" />
       <text x="1005.5" y="1659" class="facility-text">본부석</text>
@@ -295,6 +363,10 @@ function renderMap() {
       selectBooth(el.dataset.boothId);
     });
   });
+
+  if (currentScale !== 1) {
+    canvas.style.transform = `scale(${currentScale})`;
+  }
 }
 
 function renderFullBoothName(x, y, name) {
@@ -310,30 +382,17 @@ function renderFullBoothName(x, y, name) {
   return `<text x="${x}" y="${y}" class="booth-name">${escapeHtml(name)}</text>`;
 }
 
-function isBoothPriorityActive(entry) {
-  if (!entry || entry.deleted) return false;
-  const rank = Number(entry.priority);
-  if (!rank || rank <= 0) return false;
-  const hasItems = entry.items && entry.items.length > 0;
-  if (hasItems) {
-    const allChecked = entry.items.every((_, idx) => !!checkedState[`${entry.id}__${idx}`]);
-    if (allChecked) return false;
-  }
-  return true;
-}
-
 function getBoothStatusClass(entry) {
   if (!entry) return "";
   const classes = [];
+  const prio = getBoothPriority(entry);
+  if (prio) classes.push("is-priority");
   if (entry.id === selectedBoothId) classes.push("selected");
   if (entry.deleted) classes.push("is-deleted");
 
   const hasItems = entry.items && entry.items.length > 0;
-  const allChecked = hasItems && entry.items.every((_, idx) => !!checkedState[`${entry.id}__${idx}`]);
-  if (isBoothPriorityActive(entry)) {
-    classes.push("priority-blink");
-  }
   if (hasItems) {
+    const allChecked = entry.items.every((_, idx) => !!checkedState[`${entry.id}__${idx}`]);
     classes.push(allChecked ? "all-checked" : "has-items");
   } else if (filterWishOnly && !isAdminMode) {
     classes.push("dimmed");
@@ -366,15 +425,25 @@ function openViewerPanel(entry) {
   if (entry.type === "facility") {
     document.getElementById("view-booth-type").textContent = "MD 수령처";
   } else {
-    const baseType = entry.type === "half" ? "반칸 부스 (0.5)" : "일반 부스 (1.0)";
-    document.getElementById("view-booth-type").textContent = isBoothPriorityActive(entry)
-      ? `${baseType} · ${Number(entry.priority)}순위 우선`
-      : baseType;
+    document.getElementById("view-booth-type").textContent =
+      entry.type === "half" ? "반칸 부스 (0.5)" : "일반 부스 (1.0)";
   }
   document.getElementById("view-booth-name").textContent = entry.name;
 
   const delNotice = document.getElementById("view-deleted-notice");
   delNotice.classList.toggle("hidden", !entry.deleted);
+
+  const prio = getBoothPriority(entry);
+  const prioInput = document.getElementById("view-priority-input");
+  const prioBadge = document.getElementById("view-priority-badge");
+  prioInput.value = prio || "";
+  if (prio) {
+    prioBadge.textContent = `${prio}순위 🔴`;
+    prioBadge.classList.remove("hidden");
+  } else {
+    prioBadge.textContent = "";
+    prioBadge.classList.add("hidden");
+  }
 
   const noteWrap = document.getElementById("view-note-wrap");
   if (entry.note) {
@@ -457,10 +526,11 @@ function openViewerPanel(entry) {
 function openEditorPanel(entry) {
   document.getElementById("edit-booth-code").textContent = entry.id;
   document.getElementById("edit-name").value = entry.name;
-  document.getElementById("edit-priority").value = entry.priority || "";
   document.getElementById("edit-note").value = entry.note;
   document.getElementById("edit-link").value = entry.link;
   document.getElementById("edit-image").value = Array.isArray(entry.image) ? entry.image.join("\n") : (entry.image || "");
+  const pVal = getBoothPriority(entry);
+  document.getElementById("edit-priority").value = pVal || "";
 
   const delBtn = document.getElementById("btn-toggle-delete");
   delBtn.textContent = entry.deleted ? "부스 복구하기" : "부스 제외(삭제)";
@@ -495,8 +565,6 @@ function saveCurrentBoothEdit(e) {
   if (!entry) return;
 
   const newName = document.getElementById("edit-name").value.trim();
-  const rawPriority = document.getElementById("edit-priority").value.trim();
-  const parsedPriority = rawPriority ? Math.max(1, Number(rawPriority)) : null;
   const newNote = document.getElementById("edit-note").value.trim();
   const newLink = document.getElementById("edit-link").value.trim();
   const newImage = document.getElementById("edit-image").value.trim();
@@ -512,7 +580,6 @@ function saveCurrentBoothEdit(e) {
   });
 
   if (entry.type === "full" || entry.type === "facility") {
-    entry.ref.priority = parsedPriority;
     entry.ref.name = newName;
     entry.ref.note = newNote;
     entry.ref.link = newLink;
@@ -520,7 +587,6 @@ function saveCurrentBoothEdit(e) {
     entry.ref.items = newItems;
   } else {
     const s = entry.subKey;
-    entry.ref[`priority${s}`] = parsedPriority;
     entry.ref[`sub${s}`] = newName;
     entry.ref[`note${s}`] = newNote;
     entry.ref[`link${s}`] = newLink;
@@ -793,6 +859,32 @@ function bindGlobalEvents() {
       localStorage.removeItem(STORAGE_DATA_KEY);
       location.reload();
     }
+  });
+
+  const viewPrioInput = document.getElementById("view-priority-input");
+  viewPrioInput.addEventListener("change", (e) => {
+    if (!selectedBoothId) return;
+    const entry = findBoothById(selectedBoothId);
+    setBoothPriority(entry, e.target.value);
+  });
+  viewPrioInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (!selectedBoothId) return;
+      const entry = findBoothById(selectedBoothId);
+      setBoothPriority(entry, viewPrioInput.value);
+    }
+  });
+  document.getElementById("btn-clear-priority").addEventListener("click", () => {
+    if (!selectedBoothId) return;
+    const entry = findBoothById(selectedBoothId);
+    clearBoothPriority(entry);
+  });
+  document.getElementById("btn-edit-clear-priority").addEventListener("click", () => {
+    document.getElementById("edit-priority").value = "";
+    if (!selectedBoothId) return;
+    const entry = findBoothById(selectedBoothId);
+    clearBoothPriority(entry);
   });
 }
 

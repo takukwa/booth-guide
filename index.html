@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
   <title>주술회전 통합 배포전 - 부스 지도</title>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -66,6 +66,17 @@
           <button id="btn-close-panel" class="btn-icon" aria-label="닫기">✕</button>
         </div>
 
+        <div class="priority-box">
+          <div class="priority-left">
+            <span class="meta-label">우선 순위 (1순위부터 빨간색 깜빡임)</span>
+            <div class="priority-controls">
+              <input type="number" id="view-priority-input" min="1" max="99" placeholder="순위 (예: 1)" class="priority-input" />
+              <button type="button" id="btn-clear-priority" class="btn btn-sm btn-danger">클리어</button>
+            </div>
+          </div>
+          <span id="view-priority-badge" class="priority-badge hidden"></span>
+        </div>
+
         <div id="view-deleted-notice" class="alert-deleted hidden">
           이 부스는 현재 목록에서 제외(삭제) 처리된 상태입니다.
         </div>
@@ -110,8 +121,11 @@
               <input type="text" id="edit-name" required />
             </div>
             <div class="form-group">
-              <label for="edit-priority">우선순위 (비우면 일반)</label>
-              <input type="number" id="edit-priority" min="1" max="99" placeholder="예: 1, 2" />
+              <label for="edit-priority">우선 순위 (비우면 깜빡임 없음)</label>
+              <div class="priority-controls">
+                <input type="number" id="edit-priority" min="1" max="99" placeholder="예: 1" />
+                <button type="button" id="btn-edit-clear-priority" class="btn btn-sm btn-danger">클리어</button>
+              </div>
             </div>
           </div>
 
