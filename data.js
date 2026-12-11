@@ -1074,5 +1074,14 @@ window.INITIAL_MAP_DATA = {
         ]
       }
     }
-  ]
+  ],
+  "mdBooth": {
+    "id": "MD",
+    "name": "MD 수령",
+    "deleted": false,
+    "note": "",
+    "link": "",
+    "image": "",
+    "items": []
+  }
 };

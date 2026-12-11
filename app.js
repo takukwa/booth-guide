@@ -8,6 +8,21 @@ let isAdminMode = false;
 let filterWishOnly = false;
 let currentScale = 1;
 
+function ensureMdBooth(data) {
+  if (!data) return;
+  if (!data.mdBooth) {
+    data.mdBooth = {
+      id: "MD",
+      name: "MD 수령",
+      deleted: false,
+      note: "",
+      link: "",
+      image: "",
+      items: []
+    };
+  }
+}
+
 function initApp() {
   try {
     const savedChecks = localStorage.getItem(STORAGE_CHECK_KEY);
@@ -24,13 +39,14 @@ function initApp() {
       throw new Error("INITIAL_MAP_DATA not found");
     }
 
+    ensureMdBooth(mapData);
     renderMap();
     updateProgressBadge();
     bindGlobalEvents();
   } catch (err) {
     console.error("데이터 로드 실패:", err);
     document.getElementById("map-canvas").innerHTML =
-      '<p style="padding:20px;color:#ff90a6;">data.js 파일을 불러오지 못했습니다. 같은 폴더에 data.js가 있는지 확인해 주세요.</p>';
+      '<p style="padding:20px;color:#be123c;">data.js 파일을 불러오지 못했습니다. 같은 폴더에 data.js가 있는지 확인해 주세요.</p>';
   }
 }
 
@@ -45,6 +61,7 @@ function saveCheckedState() {
 function getAllBoothEntries() {
   const entries = [];
   if (!mapData) return entries;
+  ensureMdBooth(mapData);
 
   mapData.blocks.forEach((block, blockIdx) => {
     mapData.columns.forEach((col) => {
@@ -94,6 +111,25 @@ function getAllBoothEntries() {
       });
     });
   });
+
+  const md = mapData.mdBooth;
+  entries.push({
+    id: "MD",
+    colId: "MD",
+    num: "MD",
+    type: "facility",
+    name: md.name || "MD 수령",
+    deleted: !!md.deleted,
+    note: md.note || "",
+    link: md.link || "",
+    image: md.image || "",
+    items: md.items || [],
+    ref: md,
+    subKey: null,
+    blockIdx: -1,
+    slotIdx: -1
+  });
+
   return entries;
 }
 
@@ -118,23 +154,23 @@ function renderMap() {
   svg.push(`
     <defs>
       <style>
-        .bg-outer { fill: #0d261f; }
-        .bg-inner { fill: #12332a; stroke: #235749; stroke-width: 2.5; }
-        .title-main { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 900; font-size: 46px; fill: #ffffff; letter-spacing: 2px; }
-        .title-sub { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 700; font-size: 16px; fill: #a6c4bc; letter-spacing: 3px; }
+        .bg-outer { fill: #eaf7ef; }
+        .bg-inner { fill: #ffffff; stroke: #b7dec6; stroke-width: 3; }
+        .title-main { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 900; font-size: 46px; fill: #143022; letter-spacing: 2px; }
+        .title-sub { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 700; font-size: 16px; fill: #3b7557; letter-spacing: 3px; }
         .col-label { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 800; font-size: 26px; fill: #11221d; text-anchor: middle; dominant-baseline: central; }
         .row-label { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 800; font-size: 16px; fill: #11221d; text-anchor: middle; dominant-baseline: central; }
-        .booth-box { fill: #0f2922; stroke: #eef5f2; stroke-width: 2.4; }
-        .half-header { fill: #eef5f2; }
-        .half-header-text { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 900; font-size: 11px; fill: #0f2922; text-anchor: middle; dominant-baseline: central; }
-        .booth-id-badge { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 700; font-size: 10.5px; fill: #8fb3a9; }
-        .booth-name { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 700; font-size: 15px; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
-        .booth-name-sm { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 700; font-size: 12.5px; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
-        .booth-name-half { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 700; font-size: 13px; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
-        .booth-name-half-sm { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 700; font-size: 11px; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
-        .facility-box { fill: #f4f7f5; stroke: #ffffff; stroke-width: 2; }
-        .facility-text { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 800; font-size: 18px; fill: #11221d; text-anchor: middle; dominant-baseline: central; }
-        .notice-text { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 500; font-size: 11px; fill: #b8d1ca; text-anchor: middle; }
+        .booth-box { fill: #f8fcfa; stroke: #84b899; stroke-width: 2.2; }
+        .half-header { fill: #dff2e7; }
+        .half-header-text { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 900; font-size: 11px; fill: #1e4d35; text-anchor: middle; dominant-baseline: central; }
+        .booth-id-badge { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 700; font-size: 10.5px; fill: #527d66; }
+        .booth-name { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 700; font-size: 15px; fill: #162e22; text-anchor: middle; dominant-baseline: central; }
+        .booth-name-sm { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 700; font-size: 12.5px; fill: #162e22; text-anchor: middle; dominant-baseline: central; }
+        .booth-name-half { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 700; font-size: 13px; fill: #162e22; text-anchor: middle; dominant-baseline: central; }
+        .booth-name-half-sm { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 700; font-size: 11px; fill: #162e22; text-anchor: middle; dominant-baseline: central; }
+        .facility-box { fill: #e3f4ea; stroke: #76b390; stroke-width: 2.2; }
+        .facility-text { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 800; font-size: 18px; fill: #162e22; text-anchor: middle; dominant-baseline: central; }
+        .notice-text { font-family: "Pretendard", "Noto Sans KR", sans-serif; font-weight: 600; font-size: 11px; fill: #4a755e; text-anchor: middle; }
       </style>
     </defs>
   `);
@@ -146,7 +182,7 @@ function renderMap() {
 
   mapData.columns.forEach((col, idx) => {
     const cx = colXs[idx];
-    svg.push(`<circle cx="${cx}" cy="212" r="34" fill="${col.color}" />`);
+    svg.push(`<circle cx="${cx}" cy="212" r="34" fill="${col.color}" stroke="rgba(0,0,0,0.08)" stroke-width="1.5" />`);
     svg.push(`<text x="${cx}" y="212" class="col-label">${col.id}</text>`);
   });
 
@@ -155,7 +191,7 @@ function renderMap() {
     block.rows.forEach((rNum, rOffset) => {
       const ry = topY + rOffset * cellH + cellH / 2;
       const rc = mapData.rowColors[String(rNum)];
-      svg.push(`<circle cx="115" cy="${ry}" r="18" fill="${rc}" />`);
+      svg.push(`<circle cx="115" cy="${ry}" r="18" fill="${rc}" stroke="rgba(0,0,0,0.08)" stroke-width="1.5" />`);
       svg.push(`<text x="115" y="${ry}" class="row-label">${rNum}</text>`);
     });
   });
@@ -187,7 +223,7 @@ function renderMap() {
           svg.push(`<text x="${x0 + 10}" y="${y0 + 15}" class="booth-id-badge">${boothCode}</text>`);
           svg.push(renderFullBoothName(cx + 2, y0 + cellH / 2 + 4, name));
           if (entry && entry.items.length > 0) {
-            svg.push(`<circle cx="${x0 + colW - 12}" cy="${y0 + 13}" r="5" fill="#ffdf4d" />`);
+            svg.push(`<circle cx="${x0 + colW - 12}" cy="${y0 + 13}" r="5" fill="#eab308" />`);
           }
           svg.push(`</g>`);
         } else if (slot.type === "half") {
@@ -210,7 +246,7 @@ function renderMap() {
             svg.push(`<rect x="${x0}" y="${sy0}" width="5" height="${halfH}" fill="${colColor}" />`);
             svg.push(`<text x="${cx + 2}" y="${sy0 + headerH + bodyH / 2}" class="${txtCls}">${escapeHtml(name)}</text>`);
             if (entry && entry.items.length > 0) {
-              svg.push(`<circle cx="${x0 + colW - 10}" cy="${sy0 + 7}" r="3.5" fill="#0f2922" />`);
+              svg.push(`<circle cx="${x0 + colW - 10}" cy="${sy0 + 7}" r="3.5" fill="#eab308" />`);
             }
             svg.push(`</g>`);
           });
@@ -220,13 +256,21 @@ function renderMap() {
   });
   svg.push(`</g>`);
 
+  const mdEntry = entryMap["MD"];
+  const mdCls = getBoothStatusClass(mdEntry);
+  const mdName = mdEntry ? mdEntry.name : "MD 수령";
+
   svg.push(`
     <g id="facilities-layer">
       <rect x="158" y="1635" width="274" height="48" rx="6" class="facility-box" />
       <text x="295" y="1659" class="facility-text">출입구</text>
       <text x="935" y="1622" class="notice-text">${escapeHtml(mapData.notice)}</text>
-      <rect x="798" y="1635" width="133" height="48" rx="6" class="facility-box" />
-      <text x="864.5" y="1659" class="facility-text">MD 수령</text>
+      <g class="booth-group ${mdCls}" data-booth-id="MD">
+        <rect x="798" y="1635" width="133" height="48" rx="6" class="booth-box" />
+        <rect x="798" y="1635" width="5" height="48" fill="#22b567" />
+        <text x="866" y="1659" class="facility-text">${escapeHtml(mdName)}</text>
+        ${mdEntry && mdEntry.items.length > 0 ? '<circle cx="919" cy="1646" r="4.5" fill="#eab308" />' : ''}
+      </g>
       <rect x="939" y="1635" width="133" height="48" rx="6" class="facility-box" />
       <text x="1005.5" y="1659" class="facility-text">본부석</text>
     </g>
@@ -294,8 +338,12 @@ function selectBooth(boothId) {
 
 function openViewerPanel(entry) {
   document.getElementById("view-booth-code").textContent = entry.id;
-  document.getElementById("view-booth-type").textContent =
-    entry.type === "half" ? "반칸 부스 (0.5)" : "일반 부스 (1.0)";
+  if (entry.type === "facility") {
+    document.getElementById("view-booth-type").textContent = "MD 수령처";
+  } else {
+    document.getElementById("view-booth-type").textContent =
+      entry.type === "half" ? "반칸 부스 (0.5)" : "일반 부스 (1.0)";
+  }
   document.getElementById("view-booth-name").textContent = entry.name;
 
   const delNotice = document.getElementById("view-deleted-notice");
@@ -331,7 +379,7 @@ function openViewerPanel(entry) {
   let total = 0;
 
   if (!entry.items || entry.items.length === 0) {
-    listEl.innerHTML = '<li style="color:#9ec0b6;font-size:13px;">등록된 구매 물품이 없습니다.</li>';
+    listEl.innerHTML = '<li style="color:#527363;font-size:13px;">등록된 구매 물품이 없습니다.</li>';
   } else {
     entry.items.forEach((item, idx) => {
       const checkKey = `${entry.id}__${idx}`;
@@ -423,7 +471,7 @@ function saveCurrentBoothEdit(e) {
     }
   });
 
-  if (entry.type === "full") {
+  if (entry.type === "full" || entry.type === "facility") {
     entry.ref.name = newName;
     entry.ref.note = newNote;
     entry.ref.link = newLink;
@@ -441,7 +489,7 @@ function saveCurrentBoothEdit(e) {
   saveLocalData();
   renderMap();
   updateProgressBadge();
-  alert(`[${entry.id}] 부스 정보가 저장되었습니다.`);
+  alert(`[${entry.id}] 정보가 저장되었습니다.`);
 }
 
 function toggleDeleteCurrentBooth() {
@@ -449,7 +497,7 @@ function toggleDeleteCurrentBooth() {
   const entry = findBoothById(selectedBoothId);
   if (!entry) return;
 
-  if (entry.type === "full") {
+  if (entry.type === "full" || entry.type === "facility") {
     entry.ref.deleted = !entry.ref.deleted;
   } else {
     const key = `deleted${entry.subKey}`;
@@ -554,7 +602,7 @@ function openAllItemsModal() {
   let totalCount = 0;
 
   if (entries.length === 0) {
-    container.innerHTML = '<p style="color:#9ec0b6;">아직 등록된 구매 물품이 없습니다. 관리자 편집에서 부스를 클릭해 물품을 추가해 보세요.</p>';
+    container.innerHTML = '<p style="color:#527363;">아직 등록된 구매 물품이 없습니다. 관리자 편집에서 부스나 MD 수령 칸을 클릭해 물품을 추가해 보세요.</p>';
   } else {
     entries.forEach((entry) => {
       const card = document.createElement("div");
@@ -604,7 +652,7 @@ function openAllItemsModal() {
     });
   }
 
-  summary.textContent = `총 ${entries.length}개 부스 · ${totalCount}개 품목 · 예상 합계 ${grandTotal.toLocaleString()}원`;
+  summary.textContent = `총 ${entries.length}개 부스/수령처 · ${totalCount}개 품목 · 예상 합계 ${grandTotal.toLocaleString()}원`;
   document.getElementById("modal-list").classList.remove("hidden");
 }
 
