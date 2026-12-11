@@ -1,7 +1,7 @@
 window.INITIAL_MAP_DATA = {
   "title": "부스 배치도 안내",
   "subtitle": "주술회전 통합 배포전",
-  "notice": "* 배치도는 행사 당일 현장 사정에 따라 수정될 수 있습니다.",
+  "notice": "",
   "columns": [
     {
       "id": "주",
@@ -83,29 +83,13 @@ window.INITIAL_MAP_DATA = {
             "unclearB": false,
             "deletedA": false,
             "deletedB": false,
-            "noteA": "12시 30분 이후부터 수령 가능!",
+            "noteA": "",
             "noteB": "",
             "linkA": "",
             "linkB": "",
-            "imageA": "https://pbs.twimg.com/media/HZFz3iZaUAEZ0Vb?format=jpg&name=4096x4096",
+            "imageA": "",
             "imageB": "",
-            "itemsA": [
-              {
-                "name": "너에게 건네는 마침표 회지",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "스쿠나 길들이기 회지",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "네코미미 져지메이드 코롯토 set",
-                "qty": 1,
-                "price": 0
-              }
-            ],
+            "itemsA": [],
             "itemsB": []
           },
           {
@@ -136,20 +120,8 @@ window.INITIAL_MAP_DATA = {
             "deleted": false,
             "note": "",
             "link": "",
-            "image": "https://pbs.twimg.com/media/HZLYfKPakAEMQn5?format=jpg&name=4096x4096",
-            "items": [
-              {
-                "name": "Homeward 회지",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "🔞노인네가 말이 많군 회지",
-                "qty": 1,
-                "price": 4000
-              }
-            ],
-            "priority": 3
+            "image": "",
+            "items": []
           },
           {
             "type": "half",
@@ -198,13 +170,7 @@ window.INITIAL_MAP_DATA = {
             "note": "",
             "link": "",
             "image": "",
-            "items": [
-              {
-                "name": "이타도리 아크릴 스탠드",
-                "qty": 1,
-                "price": 0
-              }
-            ]
+            "items": []
           }
         ],
         "출": [
@@ -270,15 +236,9 @@ window.INITIAL_MAP_DATA = {
             "noteB": "",
             "linkA": "",
             "linkB": "",
-            "imageA": "https://pbs.twimg.com/media/HY6h8VAasAAGuJG?format=jpg&name=4096x4096",
+            "imageA": "",
             "imageB": "",
-            "itemsA": [
-              {
-                "name": "🔞오레야 버스 회지",
-                "qty": 1,
-                "price": 0
-              }
-            ],
+            "itemsA": [],
             "itemsB": []
           }
         ]
@@ -335,15 +295,9 @@ window.INITIAL_MAP_DATA = {
             "noteB": "",
             "linkA": "",
             "linkB": "",
-            "imageA": "https://pbs.twimg.com/media/HYrPE-AbQAALqPi?format=jpg&name=large",
+            "imageA": "",
             "imageB": "",
-            "itemsA": [
-              {
-                "name": "이타도리&후시구로 스티커 set",
-                "qty": 1,
-                "price": 0
-              }
-            ],
+            "itemsA": [],
             "itemsB": []
           },
           {
@@ -376,42 +330,10 @@ window.INITIAL_MAP_DATA = {
             "name": "4²",
             "unclear": false,
             "deleted": false,
-            "note": "혹시 후드 실수 호랭도리 남아있나요? 물어보기",
+            "note": "",
             "link": "",
-            "image": "https://pbs.twimg.com/media/HZFdcJLboAAXzz5?format=jpg&name=4096x4096,",
-            "items": [
-              {
-                "name": "대가족! 회지",
-                "qty": 1,
-                "price": 12000
-              },
-              {
-                "name": "대가족! -2 회지",
-                "qty": 1,
-                "price": 15000
-              },
-              {
-                "name": "🔞고독의 그림자 회지",
-                "qty": 1,
-                "price": 12000
-              },
-              {
-                "name": "랜티큘러 포토카드",
-                "qty": 1,
-                "price": 1000
-              },
-              {
-                "name": "자석 코롯토 A타입",
-                "qty": 1,
-                "price": 15000
-              },
-              {
-                "name": "자석 코롯토 B타입",
-                "qty": 1,
-                "price": 15000
-              }
-            ],
-            "priority": 2
+            "image": "",
+            "items": []
           }
         ],
         "전": [
@@ -564,15 +486,9 @@ window.INITIAL_MAP_DATA = {
             "noteB": "",
             "linkA": "",
             "linkB": "",
-            "imageA": "https://pbs.twimg.com/media/HYxxnl4bwAAiGNN?format=jpg&name=large",
+            "imageA": "",
             "imageB": "",
-            "itemsA": [
-              {
-                "name": "반투명 4T 키링",
-                "qty": 1,
-                "price": 8000
-              }
-            ],
+            "itemsA": [],
             "itemsB": []
           }
         ],
@@ -590,20 +506,9 @@ window.INITIAL_MAP_DATA = {
             "noteB": "",
             "linkA": "",
             "linkB": "",
-            "imageA": "https://pbs.twimg.com/media/HY8Pdp9aMAEKRTQ?format=jpg&name=4096x4096",
+            "imageA": "",
             "imageB": "",
-            "itemsA": [
-              {
-                "name": "엉덩이 사변 회지",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "🔞형재애 회지",
-                "qty": 1,
-                "price": 0
-              }
-            ],
+            "itemsA": [],
             "itemsB": []
           },
           {
@@ -627,40 +532,8 @@ window.INITIAL_MAP_DATA = {
             "deleted": false,
             "note": "",
             "link": "",
-            "image": "https://pbs.twimg.com/media/HZK4ga3bMAAjAuR?format=jpg&name=4096x4096, https://pbs.twimg.com/media/HX9y1jtasAAi_k6?format=jpg&name=large",
-            "items": [
-              {
-                "name": "숫눈의 서원 회지",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "토끼 코롯토 set",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "칼선스티커",
-                "qty": 2,
-                "price": 3000
-              },
-              {
-                "name": "🔞손색없는 룸메이트? 회지",
-                "qty": 1,
-                "price": 1000
-              },
-              {
-                "name": "쌍둥이 복마어주자 아크릴 키링",
-                "qty": 1,
-                "price": 5000
-              },
-              {
-                "name": "조각스티커(무료배포)",
-                "qty": 1,
-                "price": 0
-              }
-            ],
-            "priority": 1
+            "image": "",
+            "items": []
           },
           {
             "type": "half",
@@ -675,42 +548,10 @@ window.INITIAL_MAP_DATA = {
             "noteB": "",
             "linkA": "",
             "linkB": "",
-            "imageA": "https://pbs.twimg.com/media/HY3QyG-asAAMN7Y?format=jpg&name=large, https://pbs.twimg.com/media/HY3QydHaIAAfpq7?format=jpg&name=large",
-            "imageB": "https://pbs.twimg.com/media/HZG2XFlbUAAlkx_?format=jpg&name=4096x4096, https://pbs.twimg.com/media/HZG2W1eaMAAcABW?format=jpg&name=4096x4096",
-            "itemsA": [
-              {
-                "name": "유지키링",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "유지 딸기우유 키링",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "유지 조각 스티커",
-                "qty": 2,
-                "price": 0
-              }
-            ],
-            "itemsB": [
-              {
-                "name": "호냥이 코롯토 set",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "아크릴 집게 set",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "털뿜뿜 스티커",
-                "qty": 1,
-                "price": 0
-              }
-            ]
+            "imageA": "",
+            "imageB": "",
+            "itemsA": [],
+            "itemsB": []
           }
         ],
         "출": [
@@ -728,7 +569,7 @@ window.INITIAL_MAP_DATA = {
           {
             "type": "full",
             "num": "6",
-            "name": "🍓",
+            "name": "딸기",
             "unclear": false,
             "deleted": false,
             "note": "",
@@ -851,19 +692,8 @@ window.INITIAL_MAP_DATA = {
             "deleted": false,
             "note": "",
             "link": "",
-            "image": "https://pbs.twimg.com/media/HYydywoacAA5YmZ?format=jpg&name=4096x4096",
-            "items": [
-              {
-                "name": "변신할아버지 이타도리군!! 회지",
-                "qty": 1,
-                "price": 3000
-              },
-              {
-                "name": "조각스(3장)",
-                "qty": 2,
-                "price": 1000
-              }
-            ]
+            "image": "",
+            "items": []
           }
         ],
         "전": [
@@ -880,32 +710,10 @@ window.INITIAL_MAP_DATA = {
             "noteB": "",
             "linkA": "",
             "linkB": "",
-            "imageA": "https://pbs.twimg.com/media/HZGCZyPa0AAgal1?format=jpg&name=4096x4096",
-            "imageB": "https://pbs.twimg.com/media/HZFax9taQAAgk5O?format=jpg&name=4096x4096",
-            "itemsA": [
-              {
-                "name": "말랑 핀뱃지 set",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "슷랑이 말랑 핀뱃지",
-                "qty": 1,
-                "price": 0
-              }
-            ],
-            "itemsB": [
-              {
-                "name": "TO BE CONTINUED 회지",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "하찮은 녀석 스티커",
-                "qty": 2,
-                "price": 0
-              }
-            ]
+            "imageA": "",
+            "imageB": "",
+            "itemsA": [],
+            "itemsB": []
           },
           {
             "type": "half",
@@ -1029,39 +837,8 @@ window.INITIAL_MAP_DATA = {
             "deleted": false,
             "note": "",
             "link": "",
-            "image": "https://pbs.twimg.com/media/HZGlCo9asAEH9uZ?format=jpg&name=4096x4096, https://pbs.twimg.com/media/HZGlDLlawAAaF3O?format=jpg&name=4096x4096",
-            "items": [
-              {
-                "name": "우당탕탕 주술고전 회지",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "짐승키링 유지",
-                "qty": 1,
-                "price": 3000
-              },
-              {
-                "name": "모에모에 뀽 스키터 유지",
-                "qty": 2,
-                "price": 1000
-              },
-              {
-                "name": "저승 스티커 유지",
-                "qty": 2,
-                "price": 1000
-              },
-              {
-                "name": "유메노고 짐승 대롱 키링",
-                "qty": 1,
-                "price": 11000
-              },
-              {
-                "name": "호랭도리 띠부띠부 (무료배포)",
-                "qty": 1,
-                "price": 0
-              }
-            ]
+            "image": "",
+            "items": []
           },
           {
             "type": "half",
@@ -1170,25 +947,9 @@ window.INITIAL_MAP_DATA = {
             "linkA": "",
             "linkB": "",
             "imageA": "",
-            "imageB": "https://pbs.twimg.com/media/HZMzanua0AARU_a?format=jpg&name=4096x4096",
+            "imageB": "",
             "itemsA": [],
-            "itemsB": [
-              {
-                "name": "스쿠이타 4p (무료배포)",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "배터지는 완돈까스",
-                "qty": 2,
-                "price": 4000
-              },
-              {
-                "name": "신뢰의 엉덩이",
-                "qty": 2,
-                "price": 4000
-              }
-            ]
+            "itemsB": []
           }
         ],
         "석": [
@@ -1216,25 +977,9 @@ window.INITIAL_MAP_DATA = {
             "noteB": "",
             "linkA": "",
             "linkB": "",
-            "imageA": "https://pbs.twimg.com/media/HX56uE8a4AIXx2u?format=jpg&name=4096x4096, https://pbs.twimg.com/media/HX56v3ZbgAAb3RI?format=jpg&name=4096x4096",
+            "imageA": "",
             "imageB": "",
-            "itemsA": [
-              {
-                "name": "두 고양이가 산다 회지",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "이타도리 유지 코롯토",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "료멘 스쿠나 코롯토",
-                "qty": 1,
-                "price": 0
-              }
-            ],
+            "itemsA": [],
             "itemsB": []
           }
         ]
@@ -1255,14 +1000,8 @@ window.INITIAL_MAP_DATA = {
             "deleted": false,
             "note": "",
             "link": "",
-            "image": "https://pbs.twimg.com/media/HXzRlPHawAA8vEl?format=jpg&name=4096x4096",
-            "items": [
-              {
-                "name": "사회의 기본 단위 회지",
-                "qty": 1,
-                "price": 0
-              }
-            ]
+            "image": "",
+            "items": []
           },
           null
         ],
@@ -1304,29 +1043,8 @@ window.INITIAL_MAP_DATA = {
             "deleted": false,
             "note": "",
             "link": "",
-            "image": "https://pbs.twimg.com/media/HX9l-5obcAACKg1?format=jpg&name=large",
-            "items": [
-              {
-                "name": "유메노고 겨울 스티커",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "미니 케모 스티커",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "주주쿠라",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "회옥 겨울 케모 스티커",
-                "qty": 1,
-                "price": 0
-              }
-            ]
+            "image": "",
+            "items": []
           },
           {
             "type": "full",
@@ -1336,39 +1054,8 @@ window.INITIAL_MAP_DATA = {
             "deleted": false,
             "note": "",
             "link": "",
-            "image": "https://pbs.twimg.com/media/HX-hrhxa8AANDpu?format=jpg&name=4096x4096, https://pbs.twimg.com/media/HX-hrh5aYAA_HOX?format=jpg&name=large",
-            "items": [
-              {
-                "name": "이피캣_왕조각스티커",
-                "qty": 2,
-                "price": 0
-              },
-              {
-                "name": "미니스티커_유지냥의 하루",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "양면 아크릴 키링_호랑이 아기 유지",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "코롯토_어린이 유지",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "구매증정 조각스티커",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "구매증정 조각스티커2",
-                "qty": 1,
-                "price": 0
-              }
-            ]
+            "image": "",
+            "items": []
           }
         ],
         "석": [
@@ -1394,32 +1081,7 @@ window.INITIAL_MAP_DATA = {
     "deleted": false,
     "note": "",
     "link": "",
-    "image": "https://pbs.twimg.com/media/HV9FDmebAAATtW3?format=jpg&name=4096x4096, https://pbs.twimg.com/media/HSUvwVhaoAAspLD?format=jpg&name=4096x4096, https://pbs.twimg.com/media/HYmFXORaAAEq2NC?format=jpg&name=4096x4096",
-    "items": [
-      {
-        "name": "조각 스티커 set",
-        "qty": 2,
-        "price": 0
-      },
-      {
-        "name": "키캡 이타도리 유지(컬러)",
-        "qty": 1,
-        "price": 0
-      },
-      {
-        "name": "키캡 이타도리 유지(화이트)",
-        "qty": 1,
-        "price": 0
-      },
-      {
-        "name": "입장 전프레",
-        "qty": 1,
-        "price": 0
-      }
-    ]
-  },
-  "pickupInfo": {
-    "name": "윤시현",
-    "phone": "010-5781-9327"
+    "image": "",
+    "items": []
   }
 };

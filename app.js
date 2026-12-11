@@ -143,6 +143,14 @@ function setBoothPriority(entry, rankVal) {
   }
 }
 
+function checkAutoClearPriority(entry) {
+  if (!entry || !entry.items || entry.items.length === 0) return;
+  const allChecked = entry.items.every((_, idx) => !!checkedState[`${entry.id}__${idx}`]);
+  if (allChecked && getBoothPriority(entry)) {
+    clearBoothPriority(entry);
+  }
+}
+
 function clearBoothPriority(entry) {
   if (!entry) return;
   delete priorityState[entry.id];
@@ -555,7 +563,8 @@ function openViewerPanel(entry) {
         }
         checkedState[checkKey] = li.querySelector("input").checked;
         saveCheckedState();
-        openViewerPanel(entry);
+        checkAutoClearPriority(entry);
+        openViewerPanel(findBoothById(entry.id));
         renderMap();
         updateProgressBadge();
       });
@@ -793,6 +802,7 @@ function openAllItemsModal() {
         row.querySelector("input").addEventListener("change", (ev) => {
           checkedState[key] = ev.target.checked;
           saveCheckedState();
+          checkAutoClearPriority(entry);
           renderMap();
           updateProgressBadge();
           openAllItemsModal();
