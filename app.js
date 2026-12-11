@@ -1,6 +1,7 @@
 const STORAGE_DATA_KEY = "jjk_booth_map_data_v1";
 const STORAGE_CHECK_KEY = "jjk_booth_checked_items_v1";
 const STORAGE_PRIORITY_KEY = "jjk_booth_priority_v1";
+const STORAGE_PICKUP_KEY = "jjk_booth_pickup_info_v1";
 let priorityState = {};
 
 let mapData = null;
@@ -9,6 +10,32 @@ let selectedBoothId = null;
 let isAdminMode = false;
 let filterWishOnly = false;
 let currentScale = 1;
+
+function ensurePickupInfo(data) {
+  if (!data) return;
+  if (!data.pickupInfo) {
+    let fallback = { name: "", phone: "" };
+    try {
+      const saved = localStorage.getItem(STORAGE_PICKUP_KEY);
+      if (saved) fallback = JSON.parse(saved);
+    } catch (_) {}
+    data.pickupInfo = {
+      name: fallback.name || "",
+      phone: fallback.phone || ""
+    };
+  }
+}
+
+function renderPickupInfo() {
+  if (!mapData) return;
+  ensurePickupInfo(mapData);
+  const name = (mapData.pickupInfo.name || "").trim();
+  const phone = (mapData.pickupInfo.phone || "").trim();
+  document.getElementById("pickup-name-display").textContent = name || "미입력";
+  document.getElementById("pickup-phone-display").textContent = phone || "미입력";
+  document.getElementById("pickup-name-input").value = name;
+  document.getElementById("pickup-phone-input").value = phone;
+}
 
 function ensureMdBooth(data) {
   if (!data) return;
@@ -46,6 +73,8 @@ function initApp() {
     }
 
     ensureMdBooth(mapData);
+    ensurePickupInfo(mapData);
+    renderPickupInfo();
     renderMap();
     updateProgressBadge();
     bindGlobalEvents();
@@ -906,6 +935,36 @@ function bindGlobalEvents() {
     btn.addEventListener("click", () => {
       setMobileViewMode(btn.dataset.mview);
     });
+  });
+
+  const btnTogglePickup = document.getElementById("btn-toggle-pickup-edit");
+  const pickupView = document.getElementById("pickup-id-view");
+  const pickupForm = document.getElementById("pickup-id-form");
+  btnTogglePickup.addEventListener("click", () => {
+    const isEditing = !pickupForm.classList.contains("hidden");
+    if (isEditing) {
+      pickupForm.classList.add("hidden");
+      pickupView.classList.remove("hidden");
+      btnTogglePickup.textContent = "수정";
+    } else {
+      pickupView.classList.add("hidden");
+      pickupForm.classList.remove("hidden");
+      btnTogglePickup.textContent = "취소";
+      document.getElementById("pickup-name-input").focus();
+    }
+  });
+
+  pickupForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    ensurePickupInfo(mapData);
+    mapData.pickupInfo.name = document.getElementById("pickup-name-input").value.trim();
+    mapData.pickupInfo.phone = document.getElementById("pickup-phone-input").value.trim();
+    localStorage.setItem(STORAGE_PICKUP_KEY, JSON.stringify(mapData.pickupInfo));
+    saveLocalData();
+    renderPickupInfo();
+    pickupForm.classList.add("hidden");
+    pickupView.classList.remove("hidden");
+    btnTogglePickup.textContent = "수정";
   });
 }
 

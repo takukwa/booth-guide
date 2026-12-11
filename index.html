@@ -56,6 +56,30 @@
     </section>
 
     <aside id="detail-panel" class="detail-panel">
+      <div class="pickup-id-card" id="pickup-id-card">
+        <div class="pickup-id-header">
+          <span class="meta-label">수령 본인확인 정보 (고정)</span>
+          <button type="button" id="btn-toggle-pickup-edit" class="btn btn-sm">수정</button>
+        </div>
+        <div id="pickup-id-view" class="pickup-id-view">
+          <div class="pickup-id-row">
+            <span class="pickup-id-key">이름</span>
+            <strong id="pickup-name-display" class="pickup-id-val">미입력</strong>
+          </div>
+          <div class="pickup-id-row">
+            <span class="pickup-id-key">전화번호</span>
+            <strong id="pickup-phone-display" class="pickup-id-val">미입력</strong>
+          </div>
+        </div>
+        <form id="pickup-id-form" class="pickup-id-form hidden">
+          <div class="pickup-id-inputs">
+            <input type="text" id="pickup-name-input" placeholder="이름 입력" />
+            <input type="text" id="pickup-phone-input" placeholder="전화번호 (예: 010-1234-5678)" />
+          </div>
+          <button type="submit" class="btn btn-sm btn-primary">저장</button>
+        </form>
+      </div>
+
       <div id="panel-empty" class="panel-empty">
         <p class="empty-title">지도에서 부스를 선택해 주세요</p>
         <p class="empty-desc">부스를 클릭하면 구매할 물품, 수량, 가격, 주의사항을 확인하고 체크할 수 있습니다.</p>

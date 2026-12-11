@@ -960,3 +960,78 @@ textarea:focus {
     max-width: 100%;
   }
 }
+
+
+/* Pinned Pickup Verification Info Card */
+.pickup-id-card {
+  background: #effaf3;
+  border: 1.5px solid #86cfa6;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.pickup-id-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.pickup-id-header .meta-label {
+  margin-bottom: 0;
+}
+
+.pickup-id-view {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.pickup-id-row {
+  background: #ffffff;
+  border: 1px solid #cce7d7;
+  border-radius: 7px;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pickup-id-key {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.pickup-id-val {
+  font-size: 14px;
+  font-weight: 800;
+  color: #13291e;
+  word-break: break-all;
+}
+
+.pickup-id-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pickup-id-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 6px;
+}
+
+@media (max-width: 860px) {
+  .pickup-id-card {
+    padding: 8px 10px;
+    margin-bottom: 10px;
+  }
+
+  .pickup-id-inputs {
+    grid-template-columns: 1fr;
+  }
+}
