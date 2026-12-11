@@ -150,7 +150,8 @@ window.INITIAL_MAP_DATA = {
                 "price": 4000
               }
             ],
-            "priority": 3
+            "priority": 3,
+            "site": "TMM"
           },
           {
             "type": "half",
@@ -205,7 +206,8 @@ window.INITIAL_MAP_DATA = {
                 "qty": 1,
                 "price": 0
               }
-            ]
+            ],
+            "site": "TMM"
           }
         ],
         "출": [
