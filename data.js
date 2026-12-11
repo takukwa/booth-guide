@@ -569,7 +569,7 @@ window.INITIAL_MAP_DATA = {
             "linkA": "",
             "linkB": "",
             "imageA": "https://pbs.twimg.com/media/HYxxnl4bwAAiGNN?format=jpg&name=large",
-            "imageB": "",
+            "imageB": "https://pbs.twimg.com/media/HYxby3sbsAAqa3f?format=jpg&name=large",
             "itemsA": [
               {
                 "name": "반투명 4T 키링",
@@ -577,7 +577,14 @@ window.INITIAL_MAP_DATA = {
                 "price": 8000
               }
             ],
-            "itemsB": []
+            "itemsB": [
+              {
+                "name": "🔞형재애 회지",
+                "qty": 1,
+                "price": 0
+              }
+            ],
+            "siteB": ""
           }
         ],
         "고": [
@@ -599,11 +606,6 @@ window.INITIAL_MAP_DATA = {
             "itemsA": [
               {
                 "name": "엉덩이 사변 회지",
-                "qty": 1,
-                "price": 0
-              },
-              {
-                "name": "🔞형재애 회지",
                 "qty": 1,
                 "price": 0
               }
