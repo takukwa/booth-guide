@@ -1,7 +1,6 @@
 window.INITIAL_MAP_DATA = {
   "title": "부스 배치도 안내",
   "subtitle": "주술회전 통합 배포전",
-  "notice": "* 배치도는 행사 당일 현장 사정에 따라 수정될 수 있습니다.",
   "columns": [
     {
       "id": "주",
