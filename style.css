@@ -693,3 +693,21 @@ textarea:focus {
     border-top: 2px solid #22b567;
   }
 }
+
+
+.ref-images-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ref-image {
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  cursor: zoom-in;
+}

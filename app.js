@@ -366,8 +366,18 @@ function openViewerPanel(entry) {
   }
 
   const imgWrap = document.getElementById("view-image-wrap");
-  if (entry.image) {
-    document.getElementById("view-image").src = entry.image;
+  const imgList = parseImageList(entry.image);
+  if (imgList.length > 0) {
+    imgWrap.innerHTML = `<span class="meta-label">참고 이미지 (${imgList.length}장 · 클릭 시 원본 보기)</span><div class="ref-images-list"></div>`;
+    const listBox = imgWrap.querySelector(".ref-images-list");
+    imgList.forEach((src, i) => {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `부스 참고 이미지 ${i + 1}`;
+      img.className = "ref-image";
+      img.addEventListener("click", () => window.open(src, "_blank", "noopener,noreferrer"));
+      listBox.appendChild(img);
+    });
     imgWrap.classList.remove("hidden");
   } else {
     imgWrap.classList.add("hidden");
@@ -421,7 +431,7 @@ function openEditorPanel(entry) {
   document.getElementById("edit-name").value = entry.name;
   document.getElementById("edit-note").value = entry.note;
   document.getElementById("edit-link").value = entry.link;
-  document.getElementById("edit-image").value = entry.image;
+  document.getElementById("edit-image").value = Array.isArray(entry.image) ? entry.image.join("\n") : (entry.image || "");
 
   const delBtn = document.getElementById("btn-toggle-delete");
   delBtn.textContent = entry.deleted ? "부스 복구하기" : "부스 제외(삭제)";
@@ -653,6 +663,17 @@ function openAllItemsModal() {
 
   summary.textContent = `총 ${entries.length}개 부스/수령처 · ${totalCount}개 품목 · 예상 합계 ${grandTotal.toLocaleString()}원`;
   document.getElementById("modal-list").classList.remove("hidden");
+}
+
+function parseImageList(val) {
+  if (!val) return [];
+  if (Array.isArray(val)) {
+    return val.map((s) => String(s).trim()).filter(Boolean);
+  }
+  return String(val)
+    .split(/[\n,]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
 }
 
 function escapeHtml(str) {
