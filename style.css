@@ -515,9 +515,14 @@ textarea {
 
 .edit-item-bottom {
   display: grid;
-  grid-template-columns: 1fr 1.3fr auto;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr) auto;
   gap: 6px;
   align-items: center;
+}
+
+.edit-item-bottom input {
+  width: 100%;
+  min-width: 0;
 }
 
 .editor-footer {
